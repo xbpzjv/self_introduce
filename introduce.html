@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人自我介绍</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            background-color: #f4f7ff;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        .card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .hero {
+            text-align: center;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+        }
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: #fff;
+            color: #6366f1;
+            font-size: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-weight: bold;
+        }
+        h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            margin-bottom:20px;
+        }
+        .btn-group a {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: white;
+            color: #6366f1;
+            text-decoration: none;
+            margin: 0 6px;
+            font-weight: 500;
+        }
+        h2 {
+            font-size: 22px;
+            margin-bottom: 16px;
+            color: #444;
+            border-left:4px solid #6366f1;
+            padding-left:10px;
+        }
+        .skill-tag {
+            display: inline-block;
+            background: #eef2ff;
+            color:#4338ca;
+            padding:6px 12px;
+            border-radius:999px;
+            margin:4px;
+        }
+        .timeline-item {
+            border-left: 2px solid #c7d2fe;
+            padding-left:16px;
+            margin-bottom:16px;
+        }
+        .timeline-item h3 {
+            font-size:17px;
+        }
+        .project-card {
+            border:1px solid #eee;
+            padding:16px;
+            border-radius:12px;
+            margin-bottom:12px;
+        }
+        .contact-info p {
+            margin:8px 0;
+        }
+        .fade-in {
+            opacity:0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        .fade-in.active {
+            opacity:1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="card hero fade-in">
+            <div class="avatar">X</div>
+            <h1>你的名字</h1>
+            <p class="subtitle">岗位｜一句话简介</p>
+            <div class="btn-group">
+                <a href="#about">关于我</a>
+                <a href="#skill">技能</a>
+                <a href="#exp">经历</a>
+                <a href="#contact">联系我</a>
+            </div>
+        </div>
+
+        <!-- 关于我 -->
+        <div class="card fade-in" id="about">
+            <h2>关于我</h2>
+            <p>这里写你的自我介绍，性格、目标、擅长方向。</p>
+            <br>
+            <p>📍 城市：北京</p>
+            <p>🎓 学历：xxx</p>
+            <p>💼 工作年限：xxx</p>
+        </div>
+
+        <!-- 技能 -->
+        <div class="card fade-in" id="skill">
+            <h2>专业技能</h2>
+            <div>
+                <span class="skill-tag">HTML</span>
+                <span class="skill-tag">CSS</span>
+                <span class="skill-tag">JavaScript</span>
+                <span class="skill-tag">Vue</span>
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">Git</span>
+            </div>
+        </div>
+
+        <!-- 经历 -->
+        <div class="card fade-in" id="exp">
+            <h2>教育 & 工作经历</h2>
+            <div class="timeline-item">
+                <h3>XX公司 - 岗位</h3>
+                <p>20XX.XX - 20XX.XX｜负责xxx工作</p>
+            </div>
+            <div class="timeline-item">
+                <h3>XX学校</h3>
+                <p>20XX.XX - 20XX.XX｜专业</p>
+            </div>
+        </div>
+
+        <!-- 项目 -->
+        <div class="card fade-in">
+            <h2>代表作品</h2>
+            <div class="project-card">
+                <h3>项目名称</h3>
+                <p>项目描述：xxx</p>
+            </div>
+            <div class="project-card">
+                <h3>项目名称</h3>
+                <p>项目描述：xxx</p>
+            </div>
+        </div>
+
+        <!-- 联系方式 -->
+        <div class="card fade-in" id="contact">
+            <h2>联系方式</h2>
+            <div class="contact-info">
+                <p>📩 Email：xxx@xxx.com</p>
+                <p>📞 电话：138xxxxxxxx</p>
+                <p>🔗 GitHub：https://github.com/xxx</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 滚动淡入效果
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting){
+                    entry.target.classList.add('active');
+                }
+            })
+        }, {threshold: 0.15});
+
+        document.querySelectorAll('.fade-in').forEach(el=>{
+            observer.observe(el);
+        })
+    </script>
+</body>
+</html>
